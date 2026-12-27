@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>FameBook</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;width:100%}
+body{font-family:Inter,-apple-system,Arial;background:#000;color:#fff;padding-bottom:68px}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%}
+.header{position:sticky;top:0;z-index:100;background:#000;border-bottom:1px solid #262626;padding:8px 10px}
+.h-row{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;gap:8px}
+.logo-img{height:32px;flex-shrink:0}
+.h-search{flex:1;display:flex;gap:6px;min-width:0}
+.h-search input{flex:1;min-width:0;background:#1e1e1e;border:none;padding:9px 12px;border-radius:999px;color:#fff;outline:none;font-size:13px}
+.h-search button{background:#FFC107;border:none;padding:9px 12px;border-radius:999px;font-weight:800;color:#000;font-size:13px;flex-shrink:0}
+.h-icon{width:34px;height:34px;border-radius:50%;background:#1e1e1e;border:none;color:#fff;font-size:14px;flex-shrink:0}
+.avatar-sm{width:34px;height:34px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;flex-shrink:0}
+.wrap{max-width:760px;margin:0 auto;width:100%}
+.auth{background:#121212;border:1px solid #262626;border-radius:16px;padding:18px;margin:10px}
+.auth h1{font-size:20px}.auth p{color:#aaa;font-size:13px;margin-top:6px;line-height:1.5}
+.auth input,.auth select{width:100%;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;padding:12px 14px;border-radius:12px;margin-top:10px;outline:none}
+.btn-gold{background:#FFC107;color:#000;border:none;padding:13px;width:100%;border-radius:999px;font-weight:800;margin-top:12px}
+.btn-ghost{background:transparent;color:#fff;border:1px solid #333;padding:12px;width:100%;border-radius:999px;font-weight:700;margin-top:10px}
+.talent{display:inline-block;background:#1e1e1e;border:1px solid #2c2c2c;padding:6px 11px;border-radius:999px;margin:4px 4px 0 0;font-size:12px;cursor:pointer}
+.talent.on{background:#FFC107;color:#000;font-weight:700}
+.stories{display:flex;gap:10px;padding:12px 10px;overflow-x:auto}
+.story{flex:0 0 62px;text-align:center}
+.story-c{width:54px;height:54px;border-radius:50%;border:2px solid #FFC107;padding:2px;overflow:hidden;margin:0 auto;background:#111}
+.story-c img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.story p{font-size:11px;color:#bbb;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:6px;padding:0 10px 10px}
+.tabs button{flex:1;min-width:0;padding:10px 4px;border:none;border-radius:999px;background:#1e1e1e;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.tabs button.on{background:#FFC107;color:#000}
+.create-bar{background:#121212;border:1px solid #262626;border-radius:16px;margin:0 10px 10px;padding:10px;display:flex;gap:8px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.create-bar input{flex:1;min-width:0;background:#1e1e1e;border:none;padding:10px 12px;border-radius:999px;color:#bbb;outline:none;cursor:pointer;font-size:13px}
+.create-bar button{background:#FFC107;border:none;padding:9px 14px;border-radius:999px;font-weight:800;flex-shrink:0;font-size:13px}
+.leader{background:#121212;border:1px solid #262626;border-radius:16px;margin:0 10px 10px;padding:12px}
+.leader h4{color:#FFC107;font-size:14px}
+.leader-tabs{display:flex;gap:5px;margin:10px 0;flex-wrap:wrap}
+.leader-tabs button{background:#1e1e1e;color:#fff;border:none;padding:7px 11px;border-radius:999px;font-size:12px}
+.leader-tabs button.on{background:#FFC107;color:#000;font-weight:800}
+.leader-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222;font-size:13px}
+.post{background:#fff;color:#111;border-radius:16px;margin:0 10px 10px;overflow:hidden;width:calc(100% - 20px)}
+.post-head{display:flex;align-items:center;gap:8px;padding:10px}
+.post-head small{color:#65676b;display:block;font-size:11px}
+.follow-btn{margin-left:auto;background:#000;color:#FFC107;border:1px solid #000;padding:6px 11px;border-radius:999px;font-weight:700;font-size:12px;flex-shrink:0;white-space:nowrap}
+.follow-btn.on{background:#FFC107;color:#000}
+.post img,.post video{width:100%;display:block;max-height:520px;object-fit:cover;background:#000}
+.post p{padding:10px;font-size:14px;line-height:1.5}
+.post-stats{padding:0 10px 6px;font-size:12px;color:#65676b}
+.post-actions{display:flex;gap:4px;padding:8px 8px;border-top:1px solid #eee}
+.post-actions button{flex:1;min-width:0;border:none;background:#f0f2f5;padding:8px 2px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-actions button.gold{background:#FFC107}
+.post-comments{padding:0 10px 10px}
+.post-comments div{background:#f0f2f5;padding:6px 9px;border-radius:12px;margin-top:5px;font-size:13px}
+.comment-box{display:flex;gap:6px;padding:0 10px 10px}
+.comment-box input{flex:1;min-width:0;padding:9px 10px;border-radius:999px;border:1px solid #ddd;outline:none}
+.comment-box button{background:#000;color:#FFC107;border:none;padding:9px 12px;border-radius:999px;font-weight:800;flex-shrink:0}
+.fz{position:relative;height:70vh;margin:0 10px 10px;border-radius:18px;overflow:hidden;background:#000;width:calc(100% - 20px)}
+.fz img{width:100%;height:100%;object-fit:cover}
+.fz-wm{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#FFC107;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.fz-info{position:absolute;left:12px;right:64px;bottom:12px}
+.fz-info p{font-size:12px;color:#ddd;margin-top:4px;line-height:1.4}
+.fz-side{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.fz-btn{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.fz-btn.gold{background:#FFC107;color:#000;border:none}
+.fz-side span{font-size:10px;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 10px 10px}
+.chip{background:#121212;border:1px solid #262626;border-radius:12px;padding:10px;text-align:center}
+.chip button{background:#FFC107;border:none;padding:6px;width:100%;border-radius:999px;font-weight:800;margin-top:6px;font-size:12px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px}
+.mcard{background:#fff;color:#000;border-radius:12px;overflow:hidden}
+.mcard img{width:100%;height:90px;object-fit:cover}
+.mcard div{padding:8px;font-size:12px}
+.mcard button{background:#FFC107;border:none;padding:7px;width:100%;border-radius:999px;font-weight:800;margin-top:5px;font-size:12px}
+.card-dark{background:#121212;border:1px solid #262626;border-radius:16px;padding:16px;margin:10px}
+.card-dark h2{font-size:17px}.card-dark p{color:#aaa;font-size:13px;line-height:1.5}
+.card-dark input,.card-dark select,.card-dark textarea{width:100%;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;padding:11px 13px;border-radius:12px;margin-top:10px;outline:none}
+.card-dark textarea{min-height:80px}
+.profile{background:#121212;border:1px solid #262626;border-radius:16px;margin:0 10px 10px;padding:18px;text-align:center}
+.bigAvatar{width:80px;height:80px;border-radius:50%;background:#FFC107;color:#000;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900}
+.setting{display:flex;justify-content:space-between;align-items:center;background:#1e1e1e;padding:11px;border-radius:12px;margin-top:8px;font-size:13px;gap:8px}
+.setting button{background:#FFC107;border:none;padding:6px 12px;border-radius:999px;font-weight:800;flex-shrink:0;font-size:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #262626;display:flex;padding:6px 2px 8px;z-index:60}
+.nav button{flex:1;min-width:0;background:none;border:none;color:#888;font-size:10px;font-weight:700;padding:0 2px;white-space:nowrap}
+.nav button.on{color:#FFC107}
+.nav .ico{font-size:19px;display:block;margin-bottom:1px}
+.nav .plus{background:#FFC107;color:#000;width:40px;height:28px;border-radius:8px;font-size:20px;line-height:28px;margin:0 auto 1px}
+.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#FFC107;color:#000;padding:10px 16px;border-radius:999px;font-weight:800;z-index:200;display:none;max-width:92%;text-align:center;font-size:13px}
+.preview{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
+.upload-box{border:2px dashed #333;border-radius:12px;padding:16px;text-align:center;margin-top:10px;color:#aaa;font-size:13px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:300}
+.modal.open{display:flex}
+.modal-box{background:#121212;width:100%;max-width:680px;border-radius:20px 20px 0 0;padding:16px;max-height:88vh;overflow:auto}
+@media(min-width:700px){.modal{align-items:center}.modal-box{border-radius:20px}}
+.earn-box{background:#1e1e1e;border:1px solid #FFC107;border-radius:12px;padding:12px;margin-top:10px;text-align:left}
+.earn-box b{color:#FFC107}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="header"><div class="h-row"><img src="IMG-20261227-WA9535.jpg" class="logo-img" alt="FAMEBOOK"><div class="h-search"><input id="searchInput" placeholder="Search..."><button onclick="doSearch()">Search</button></div><div style="display:flex;gap:6px;align-items:center"><button class="h-icon" onclick="showPage('notif')">🔔</button><button class="h-icon" onclick="showPage('chat')">✉️</button><div class="avatar-sm" id="headerAvatar" onclick="showPage('profile')">F</div></div></div></div>
+<div class="wrap">
+<div id="authWrap">
+<div class="auth" id="authBox"><h1>Create your account</h1><p>Join FameBook. Post. Get Seen. Free • 20MB</p><input id="username" placeholder="Full name"><input id="phoneEmail" placeholder="Phone or Email"><input id="ageInput" type="number" placeholder="Age (13+)"><select id="countrySelect"><option>Lesotho</option><option>Zimbabwe</option><option>South Africa</option><option>Botswana</option><option>Zambia</option><option>Namibia</option><option>Mozambique</option><option>Malawi</option><option>Eswatini</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Ethiopia</option><option>Other Africa</option><option>Rest Of World</option></select><input id="cityInput" placeholder="City"><select id="langSelect"><option>English</option><option>Sesotho</option><option>Shona</option><option>Ndebele</option><option>Zulu</option><option>Swahili</option><option>French</option><option>Portuguese</option><option>Spanish</option><option>Hindi</option><option>Arabic</option><option>Other</option></select><p style="margin-top:10px">Talent (optional, pick up to 2)</p><div><span class="talent" onclick="pickTalent(this)">Singer</span><span class="talent" onclick="pickTalent(this)">Dancer</span><span class="talent" onclick="pickTalent(this)">Comedian</span><span class="talent" onclick="pickTalent(this)">Cook</span><span class="talent" onclick="pickTalent(this)">Teacher</span><span class="talent" onclick="pickTalent(this)">Photographer</span><span class="talent" onclick="pickTalent(this)">Sports</span><span class="talent" onclick="pickTalent(this)">Beauty</span><span class="talent" onclick="pickTalent(this)">Artist</span><span class="talent" onclick="pickTalent(this)">News</span><span class="talent" onclick="pickTalent(this)">Seller</span><span class="talent" onclick="pickTalent(this)">DJ</span><span class="talent" onclick="pickTalent(this)">Just Watching</span></div><button class="btn-gold" onclick="signup()">Create Account</button><button class="btn-ghost" onclick="toggleAuth()">I already have an account - Log In</button><p id="signupError" style="color:#ff6b6b;margin-top:8px"></p></div>
+<div class="auth" id="loginBox" style="display:none"><h1>Welcome back</h1><p>Log in to FameBook</p><input id="loginName" placeholder="Your name"><input id="loginPhone" placeholder="Phone or Email"><button class="btn-gold" onclick="login()">Log In</button><button class="btn-ghost" onclick="toggleAuth()">Create new account</button></div>
+</div>
+<div id="homePage" style="display:none">
+<div class="create-bar"><div class="avatar" id="myAvatar">F</div><input placeholder="What's on your mind?" onclick="openCreate()"><button onclick="openCreate()">Post</button></div>
+<div class="stories"><div class="story"><div class="story-c" style="display:flex;align-items:center;justify-content:center;font-size:24px">+</div><p>You</p></div><div class="story"><div class="story-c"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"></div><p>@leon</p></div><div class="story"><div class="story-c"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"></div><p>@queen</p></div><div class="story"><div class="story-c"><img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=200"></div><p>@king</p></div></div>
+<div class="tabs"><button class="on" onclick="showFeed('feed',this)">Feed</button><button onclick="showFeed('famezone',this)">FameZone</button><button onclick="showFeed('market',this)">Market</button><button onclick="showFeed('music',this)">Music</button></div>
+<div id="feedTab"><div class="leader"><h4>Leaderboard</h4><div class="leader-tabs"><button class="on" onclick="setBoard('city',this)">City</button><button onclick="setBoard('country',this)">Country</button><button onclick="setBoard('continent',this)">Continent</button><button onclick="setBoard('world',this)">World</button></div><div id="boardBox"></div></div><div style="padding:0 10px 8px;font-weight:800">Gifts</div><div class="grid"><div class="chip"><div style="font-size:24px">🌹</div><b>Rose</b><button onclick="sendGift('Rose')">Send</button></div><div class="chip"><div style="font-size:24px">❤️</div><b>Heart</b><button onclick="sendGift('Heart')">Send</button></div><div class="chip"><div style="font-size:24px">🔥</div><b>Fire</b><button onclick="sendGift('Fire')">Send</button></div><div class="chip"><div style="font-size:24px">💎</div><b>Diamond</b><button onclick="sendGift('Diamond')">Send</button></div><div class="chip"><div style="font-size:24px">👑</div><b>Crown</b><button onclick="sendGift('Crown')">Send</button></div><div class="chip"><div style="font-size:24px">🏆</div><b>Trophy</b><button onclick="sendGift('Trophy')">Send</button></div></div><div style="padding:0 10px 8px;font-weight:800">Feed • Newest first</div><div id="feed"></div><div id="emptyFeed" style="text-align:center;color:#aaa;padding:30px;display:none">No posts yet. Be the first to post!</div></div>
+<div id="famezoneTab" style="display:none"><div class="fz"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800"><div class="fz-wm">FameBook @leon</div><div class="fz-info"><b>@leon • Singer</b><p>Harare vibes • Amapiano • 12K views</p></div><div class="fz-side"><button class="fz-btn" onclick="likeFZ(this)">♥</button><span>1.2K</span><button class="fz-btn" onclick="toast('Comment')">💬</button><span>89</span><button class="fz-btn" onclick="sharePost(0)">↗</button><span>Share</span><button class="fz-btn gold" onclick="sendGift('Rose')">🎁</button><span>Gift</span></div></div><div class="fz"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800"><div class="fz-wm">FameBook @queen</div><div class="fz-info"><b>@queen • Dancer</b><p>New dance • Afrobeats • 24K views</p></div><div class="fz-side"><button class="fz-btn" onclick="likeFZ(this)">♥</button><span>2.4K</span><button class="fz-btn" onclick="toast('Comment')">💬</button><span>156</span><button class="fz-btn" onclick="sharePost(1)">↗</button><span>Share</span><button class="fz-btn gold" onclick="sendGift('Fire')">🎁</button><span>Gift</span></div></div></div>
+<div id="marketTab" style="display:none"><div style="padding:0 10px 10px;font-weight:800">Marketplace <span style="color:#aaa;font-weight:400;font-size:12px">• Buyer & Seller agree directly</span></div><div class="mgrid"><div class="mcard"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><div><b>Gold Watch</b><br>Maseru<button onclick="buyMarket('Gold Watch')">Contact</button></div></div><div class="mcard"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"><div><b>Red Sneakers</b><br>Harare<button onclick="buyMarket('Red Sneakers')">Contact</button></div></div></div><div id="myListings"></div></div>
+<div id="musicTab" style="display:none"><div class="card-dark"><h2>Music Library</h2><p>Free music • Pixabay + YouTube Audio Library + Free Music Archive + Local Artists</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><a href="https://pixabay.com/music/" target="_blank" style="background:#FFC107;color:#000;padding:8px 12px;border-radius:999px;font-weight:800;font-size:12px">Pixabay</a><a href="https://studio.youtube.com/channel/UC/music" target="_blank" style="background:#1e1e1e;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px">YouTube Audio Library</a><a href="https://freemusicarchive.org/" target="_blank" style="background:#1e1e1e;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px">Free Music Archive</a></div><p style="margin-top:12px;font-weight:700;color:#fff">Amapiano - Free</p><audio controls preload="none" src="https://cdn.pixabay.com/audio/2023/09/22/audio_123456789.mp3" style="width:100%;margin-top:8px"></audio><button class="btn-gold" onclick="useMusic('Amapiano')">Use in Post</button></div></div>
+</div>
+<div id="groupsPage" style="display:none"><div class="card-dark"><h2>Groups</h2><input id="groupName" placeholder="Create group name"><button class="btn-gold" onclick="createGroup()">Create Group</button></div><div class="grid"><div class="chip"><b>Maseru Cooks</b><br>12K members<button onclick="joinGroup('Maseru Cooks')">Join</button></div><div class="chip"><b>Harare Dancers</b><br>8K members<button onclick="joinGroup('Harare Dancers')">Join</button></div><div class="chip"><b>Lesotho Singers</b><br>5K members<button onclick="joinGroup('Lesotho Singers')">Join</button></div></div><div id="myGroups"></div></div>
+<div id="chatPage" style="display:none"><div class="card-dark"><h2>Messages</h2><p>Friends only - must follow each other</p><div onclick="openChat('@leon')" style="padding:12px;background:#1e1e1e;border-radius:12px;margin-top:10px">@leon • Mutual</div><div onclick="openChat('@queen')" style="padding:12px;background:#1e1e1e;border-radius:12px;margin-top:8px">@queen • Mutual</div></div><div class="card-dark" id="chatBox" style="display:none"><h2 id="chatWith">Chat</h2><div id="chatMsgs"><div style="background:#1e1e1e;padding:10px;border-radius:12px;margin-top:8px">Hey! Love FameBook</div></div><div style="display:flex;gap:8px;margin-top:12px"><input id="chatInput" placeholder="Type message..." style="flex:1;min-width:0;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;padding:11px;border-radius:999px"><button onclick="sendChat()" style="background:#FFC107;border:none;padding:11px 16px;border-radius:999px;font-weight:800;flex-shrink:0">Send</button></div></div></div>
+<div id="notifPage" style="display:none"><h3 style="padding:10px;color:#FFC107">Notifications</h3><div style="background:#121212;margin:10px;padding:13px;border-radius:12px;border-left:3px solid #FFC107">Gift received - @queen sent Crown</div><div style="background:#121212;margin:10px;padding:13px;border-radius:12px;border-left:3px solid #FFC107">Comment - @king commented</div><button class="btn-gold" onclick="showPage('home')" style="margin:10px;width:calc(100% - 20px)">Back Home</button></div>
+<div id="profilePage" style="display:none"><div class="profile"><div class="bigAvatar" id="profAvatar">F</div><h2 id="profName" style="color:#FFC107;margin-top:10px">@Guest</h2><p id="profTalent" style="color:#aaa">Talent: -</p><p id="profLoc" style="color:#aaa">City / Country: -</p><p style="margin-top:10px;color:#aaa;font-size:13px"><span id="myPosts">0</span> posts • <span id="followersCount">0</span> followers • <span id="followingCount">0</span> following</p><button class="btn-gold" onclick="checkVerify()">Apply for Verification</button><button class="btn-ghost" onclick="alert('Link copied!')">Share Profile</button><button class="btn-ghost" onclick="logout()">Log Out</button></div>
+<div class="card-dark"><h2>🔒 Private Earnings - Only You See This</h2><p>Money is private. Nobody else can see this.</p><div class="earn-box"><small style="color:#aaa">Private Balance</small><br><b style="font-size:22px">$<span id="myBalance">0.00</span></b> <span style="color:#aaa">• <span id="myPoints">0</span> pts • Min $25</span><br><small style="color:#aaa">Payout 25th-31st • EcoCash / M-Pesa / Bank / Payoneer</small></div><button class="btn-gold" onclick="withdraw()">Withdraw</button></div>
+<div class="card-dark"><h2>💳 Payout Account - Where To Receive Payment</h2><p>Private - Only you see this.</p><select id="payoutMethod"><option value="EcoCash">EcoCash</option><option value="M-Pesa">M-Pesa</option><option value="Bank">Bank Transfer</option><option value="Payoneer">Payoneer</option><option value="Airtime">Airtime</option></select><input id="payoutName" placeholder="Full Name on Account"><input id="payoutNumber" placeholder="EcoCash / M-Pesa Number OR Bank Account Number"><input id="payoutBank" placeholder="Bank Name (if Bank) e.g. FNB, Standard Lesotho"><button class="btn-gold" onclick="savePayout()">Save Payout Account</button><p id="payoutSaved" style="color:#FFC107;margin-top:8px"></p></div>
+<div class="card-dark"><h2>Settings</h2><div class="setting"><span>Notifications</span><button>ON</button></div><div class="setting"><span>Language</span><button>All</button></div><div class="setting"><span>Teen Mode 13-17</span><button id="teenSwitch" style="background:#1e1e1e;color:#fff;border:1px solid #333;padding:6px 12px;border-radius:999px">OFF</button></div></div><div class="card-dark"><h2>About</h2><p>FameBook - Post. Get Seen. Get Paid.<br>Gold #FFC107 • Black #000000 • Africa First</p><img src="IMG-20261227-WA9535.jpg" style="width:150px;border-radius:12px;margin-top:10px"></div></div>
+</div>
+<div class="modal" id="createModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Create Post</h2><button onclick="closeCreate()" style="background:#1e1e1e;border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px">✕</button></div><p style="color:#aaa;font-size:13px;margin-top:6px"><span id="hiName">Guest</span> • <span id="talentShow">Creator</span> • <span id="locShow">Maseru, Lesotho</span> • Videos <span id="vidCount">0</span>/3 • Community <span id="commCount">0</span>/10</p><select id="postKind" style="width:100%;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;padding:12px;border-radius:12px;margin-top:12px"><option value="video-long">FameZone - Long Video (1-10 min) - 1/day</option><option value="video-short">FameZone - Short Video (15-60 sec) - 2/day</option><option value="photo">Community - Photo / Album</option><option value="text">Community - Text</option><option value="voice">Community - Voice Note 60 sec</option><option value="market">Marketplace - Listing</option></select><select id="music" style="width:100%;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;padding:12px;border-radius:12px;margin-top:10px"><option value="">Choose Free Music (optional)</option><option value="Amapiano">Amapiano - Free</option><option value="Afrobeats">Afrobeats - Free</option><option value="Gospel">Gospel - Free</option><option value="Sotho Traditional">Sotho Traditional - Free</option></select><textarea id="caption" placeholder="What's happening?" style="width:100%;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;padding:12px;border-radius:12px;margin-top:10px;min-height:90px"></textarea><div class="upload-box" onclick="document.getElementById('photo').click()">📷 Tap to add Photo / Video<br><small>Choose from your phone</small></div><input type="file" id="photo" accept="image/*,video/*,audio/*" multiple style="display:none" onchange="previewFile()"><img id="previewImg" class="preview"><video id="previewVideo" class="preview" controls></video><input id="productPrice" placeholder="Price (Marketplace only)" style="width:100%;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;padding:12px;border-radius:12px;margin-top:10px;display:none"><button class="btn-gold" onclick="makePost()">Post Now</button><button class="btn-ghost" onclick="closeCreate()">Cancel</button></div></div>
+<div class="nav"><button class="on" onclick="showPage('home',this)"><span class="ico">⌂</span>Home</button><button onclick="showPage('famezone',this)"><span class="ico">▶</span>FameZone</button><button onclick="showPage('create',this)"><div class="plus">+</div>Create</button><button onclick="showPage('groups',this)"><span class="ico">◯◯</span>Groups</button><button onclick="showPage('profile',this)"><span class="ico">○</span>Profile</button></div>
+<script>
+function safeGet(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function safeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let user=safeGet('fb_user',null);
+let posts=safeGet('fb_posts',[]);
+let following=safeGet('fb_follow',[]);
+let balance=parseFloat(localStorage.getItem('fb_balance')||'0')||0;
+let myPts=parseInt(localStorage.getItem('fb_pts')||'0')||0;
+let selectedFileData='',currentTag='',currentBoard='city',currentChat='',lastPostTime=0,pickedTalents=[];
+function toast(m){let t=document.getElementById('toast');if(!t){alert(m);return} t.textContent=m;t.style.display='block';setTimeout(()=>{t.style.display='none'},3500)}
+function showErr(m){let e=document.getElementById('signupError');if(e)e.textContent=m;toast(m)}
+function updateBalanceUI(){let b=document.getElementById('myBalance');if(b)b.textContent=balance.toFixed(2);let p=document.getElementById('myPoints');if(p)p.textContent=myPts;try{localStorage.setItem('fb_balance',balance);localStorage.setItem('fb_pts',myPts)}catch(e){}}
+function pickTalent(el){let t=el.textContent.trim();if(el.classList.contains('on')){el.classList.remove('on');pickedTalents=pickedTalents.filter(x=>x!=t)}else{if(pickedTalents.length>=2){toast('Pick up to 2 talents');return}el.classList.add('on');pickedTalents.push(t)}}
+function toggleAuth(){let a=document.getElementById('authBox'),l=document.getElementById('loginBox');let s=l.style.display=='none';l.style.display=s?'block':'none';a.style.display=s?'none':'block'}
+function getTodayCounts(){let today=new Date().toDateString();let d=null;try{d=localStorage.getItem('fb_day')}catch(e){} if(d!==today){try{localStorage.setItem('fb_day',today);localStorage.setItem('fb_long','0');localStorage.setItem('fb_short','0');localStorage.setItem('fb_comm','0');localStorage.setItem('fb_market','0')}catch(e){}} return {long:parseInt(localStorage.getItem('fb_long')||'0')||0,short:parseInt(localStorage.getItem('fb_short')||'0')||0,comm:parseInt(localStorage.getItem('fb_comm')||'0')||0,market:parseInt(localStorage.getItem('fb_market')||'0')||0}}
+function updateCountsUI(){let c=getTodayCounts();let v=document.getElementById('vidCount');if(v)v.textContent=(c.long+c.short);let cc=document.getElementById('commCount');if(cc)cc.textContent=c.comm}
+function signup(){
+  try{
+    let n=document.getElementById('username').value.trim();
+    let ph=document.getElementById('phoneEmail').value.trim();
+    let ageVal=document.getElementById('ageInput').value;
+    let age=parseInt(ageVal||'0');
+    let country=document.getElementById('countrySelect').value;
+    let city=document.getElementById('cityInput').value.trim()||'Maseru';
+    let lang=document.getElementById('langSelect').value;
+    if(!n){showErr('Enter your Full Name');return}
+    if(!ph){showErr('Enter Phone or Email');return}
+    if(!ageVal||age<13){showErr('You must be 13+ - Enter your real age');return}
+    let users=safeGet('fb_users',[]);
+    if(users.find(u=>u.phone==ph)){showErr('Account already exists - Tap Log In below');toggleAuth();return}
+    let nu={name:n,phone:ph,age:age,country:country,city:city,lang:lang,talent:pickedTalents.join(' + ')||'Just Watching',created:Date.now()};
+    users.push(nu);safeSet('fb_users',users);safeSet('fb_user',nu);user=nu;
+    document.getElementById('signupError').textContent='';
+    showLoggedIn();
+    toast('Welcome @'+n+' - Account created!');
+  }catch(err){showErr('Signup error: '+err.message)}
+}
+function login(){
+  try{
+    let n=document.getElementById('loginName').value.trim();
+    let ph=document.getElementById('loginPhone').value.trim();
+    if(!n||!ph){toast('Enter name + phone/email');return}
+    let users=safeGet('fb_users',[]);
+    let f=users.find(u=>u.name.toLowerCase()==n.toLowerCase()&&u.phone==ph);
+    if(!f){toast('Account not found - Create Account first');return}
+    user=f;safeSet('fb_user',user);showLoggedIn();toast('Welcome back @'+user.name);
+  }catch(err){toast('Login error: '+err.message)}
+}
+function logout(){try{localStorage.removeItem('fb_user')}catch(e){} user=null;document.getElementById('authWrap').style.display='block';document.getElementById('homePage').style.display='none';document.getElementById('authBox').style.display='block';document.getElementById('loginBox').style.display='none';toast('Logged out')}
+function showLoggedIn(){
+  if(!user) return;
+  document.getElementById('authWrap').style.display='none';
+  document.getElementById('homePage').style.display='block';
+  document.getElementById('hiName').textContent=user.name;
+  document.getElementById('profName').textContent='@'+user.name;
+  document.getElementById('profAvatar').textContent=user.name.charAt(0).toUpperCase();
+  document.getElementById('myAvatar').textContent=user.name.charAt(0).toUpperCase();
+  document.getElementById('headerAvatar').textContent=user.name.charAt(0).toUpperCase();
+  document.getElementById('talentShow').textContent=user.talent;
+  document.getElementById('locShow').textContent=user.city+', '+user.country;
+  document.getElementById('profTalent').textContent='Talent: '+user.talent;
+  document.getElementById('profLoc').textContent='City / Country: '+user.city+' / '+user.country;
+  if(user.age<18){let ts=document.getElementById('teenSwitch');if(ts)ts.textContent='ON'}
+  let saved=safeGet('fb_payout',null);
+  if(saved){try{document.getElementById('payoutMethod').value=saved.method;document.getElementById('payoutName').value=saved.name;document.getElementById('payoutNumber').value=saved.number;document.getElementById('payoutBank').value=saved.bank||'';document.getElementById('payoutSaved').textContent='Saved: '+saved.method+' - '+saved.number}catch(e){}}
+  updateCountsUI();renderBoard();render();updateBalanceUI();
+}
+function setBoard(b,btn){currentBoard=b;document.querySelectorAll('.leader-tabs button').forEach(x=>x.classList.remove('on'));if(btn)btn.classList.add('on');renderBoard()}
+function renderBoard(){let label=currentBoard=='city'?(user?user.city:'Maseru'):currentBoard=='country'?(user?user.country:'Lesotho'):currentBoard=='continent'?'Africa':'World';let rows=[['@king','Cook'],['@queen','Dancer'],['@leon','Singer'],['@'+(user?user.name:'You'),user?user.talent:'Creator']];let el=document.getElementById('boardBox');if(el)el.innerHTML='<div style="color:#aaa;font-size:12px">Top in '+label+'</div>'+rows.map((r,i)=>'<div class="leader-row"><span>'+(i+1)+'. '+r[0]+' • '+r[1]+'</span><b>Top Creator</b></div>').join('')}
+function showFeed(t,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.getElementById('feedTab').style.display=t=='feed'?'block':'none';document.getElementById('famezoneTab').style.display=t=='famezone'?'block':'none';document.getElementById('marketTab').style.display=t=='market'?'block':'none';document.getElementById('musicTab').style.display=t=='music'?'block':'none'}
+function showPage(p,btn){if(!user&&p!='home'){toast('Please create account or log in first');return}document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.getElementById('homePage').style.display=(p=='home'||p=='famezone'||p=='create')?'block':'none';document.getElementById('groupsPage').style.display=p=='groups'?'block':'none';document.getElementById('chatPage').style.display=p=='chat'?'block':'none';document.getElementById('notifPage').style.display=p=='notif'?'block':'none';document.getElementById('profilePage').style.display=p=='profile'?'block':'none';if(p=='famezone'){showFeed('famezone',document.querySelectorAll('.tabs button')[1])}if(p=='home'){showFeed('feed',document.querySelectorAll('.tabs button')[0])}if(p=='create'){openCreate()}if(p=='profile'){let mp=document.getElementById('myPosts');if(mp)mp.textContent=posts.length;let fc=document.getElementById('followersCount');if(fc)fc.textContent=following.length;let fg=document.getElementById('followingCount');if(fg)fg.textContent=following.length;updateBalanceUI()}}
+function openCreate(){if(!user){toast('Please sign up first');return}document.getElementById('createModal').classList.add('open');document.getElementById('hiName').textContent=user.name;document.getElementById('talentShow').textContent=user.talent;document.getElementById('locShow').textContent=user.city+', '+user.country;updateCountsUI()}
+function closeCreate(){document.getElementById('createModal').classList.remove('open')}
+function likeFZ(btn){btn.style.background='#FFC107';btn.style.color='#000';myPts+=1;updateBalanceUI();toast('Liked')}
+function sendGift(n){myPts+=5;updateBalanceUI();toast('Sent '+n+' gift')}
+function buyMarket(n){toast('Contact seller for '+n)}
+function createGroup(){let n=document.getElementById('groupName').value.trim();if(!n){toast('Type group name');return}document.getElementById('myGroups').innerHTML+='<div class="card-dark">👥 '+n+' - You are admin</div>';document.getElementById('groupName').value='';toast('Group created: '+n)}
+function joinGroup(n){toast('Joined: '+n)}
+function useMusic(n){toast('Music added: '+n);let m=document.getElementById('music');if(m){let o=document.createElement('option');o.value=n;o.textContent=n;o.selected=true;m.appendChild(o)}openCreate()}
+function doSearch(){let v=document.getElementById('searchInput').value;if(!v){toast('Type something');return}toast('Searching for: '+v);showPage('home');render()}
+function openChat(n){if(n=='@king'&&!following.includes('@king')){toast('DM locked - follow each other first');return}currentChat=n;document.getElementById('chatBox').style.display='block';document.getElementById('chatWith').textContent='Chat with '+n}
+function sendChat(){let v=document.getElementById('chatInput').value.trim();if(!v)return;let d=document.createElement('div');d.style.cssText='background:#FFC107;color:#000;padding:10px;border-radius:12px;margin-top:8px;text-align:right';d.textContent='You: '+v;document.getElementById('chatMsgs').appendChild(d);document.getElementById('chatInput').value=''}
+function like(btn){let s=btn.querySelector('span');if(s)s.textContent=parseInt(s.textContent||'0')+1;myPts+=1;updateBalanceUI()}
+function toggleFollow(n,btn){if(following.includes(n)){following=following.filter(x=>x!=n);btn.textContent='Follow';btn.classList.remove('on')}else{following.push(n);btn.textContent='Following';btn.classList.add('on')}safeSet('fb_follow',following)}
+function reportPost(){if(confirm('Report this post? 3 reports = auto hide until review (24h)')){toast('Report sent - review in 24h')}}
+function checkVerify(){toast('Verification needs: Real name + Real photo. Cannot buy.')}
+function savePayout(){let m=document.getElementById('payoutMethod').value;let nm=document.getElementById('payoutName').value.trim();let num=document.getElementById('payoutNumber').value.trim();let bank=document.getElementById('payoutBank').value.trim();if(!nm||!num){toast('Enter Name + Number / Account');return}safeSet('fb_payout',{method:m,name:nm,number:num,bank:bank});document.getElementById('payoutSaved').textContent='Saved: '+m+' - '+num+' - '+nm;toast('Payout Account Saved - Private')}
+function withdraw(){let saved=safeGet('fb_payout',null);if(!saved){toast('Add Payout Account first in Profile');showPage('profile');return}if(balance<25){toast('Min $25 - you have $'+balance.toFixed(2)+' - carries over');return}toast('Payout $'+balance.toFixed(2)+' to '+saved.method+' '+saved.number);balance=0;updateBalanceUI()}
+function previewFile(){let file=document.getElementById('photo').files[0];if(!file)return;let r=new FileReader();r.onload=e=>{selectedFileData=e.target.result;let img=document.getElementById('previewImg');let vid=document.getElementById('previewVideo');if(file.type.indexOf('video')==0){vid.src=e.target.result;vid.style.display='block';img.style.display='none'}else if(file.type.indexOf('image')==0){img.src=e.target.result;img.style.display='block';vid.style.display='none'}else{toast('File selected: '+file.name)}};r.readAsDataURL(file)}
+function makePost(){if(!user){toast('Please sign up first');return}let kind=document.getElementById('postKind').value;let c=getTodayCounts();if(kind=='video-long'&&c.long>=1){toast('Only 1 Long video per day');return}if(kind=='video-short'&&c.short>=2){toast('Only 2 Short videos per day');return}if((kind=='photo'||kind=='text'||kind=='voice')&&c.comm>=10){toast('Max 10 community posts per day');return}if(kind=='market'&&c.market>=5){toast('Max 5 listings per day');return}let now=Date.now();if(now-lastPostTime<2000){toast('Wait a few seconds');return}let cap=document.getElementById('caption').value.trim()||'New post #FameBook';let music=document.getElementById('music').value;if(music){cap+=' • 🎵 '+music}let file=document.getElementById('photo').files[0];lastPostTime=now;if(kind=='video-long'){try{localStorage.setItem('fb_long',c.long+1)}catch(e){} myPts+=10}if(kind=='video-short'){try{localStorage.setItem('fb_short',c.short+1)}catch(e){} myPts+=10}if(kind=='photo'||kind=='text'||kind=='voice'){try{localStorage.setItem('fb_comm',c.comm+1)}catch(e){} myPts+=5}if(kind=='market'){try{localStorage.setItem('fb_market',c.market+1)}catch(e){} myPts+=5;let pr=document.getElementById('productPrice').value;if(pr)cap+=' • Price: '+pr}updateCountsUI();updateBalanceUI();let media=selectedFileData||'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800';if(file&&!selectedFileData){let r=new FileReader();r.onload=e=>{savePost(e.target.result,cap,kind)};r.readAsDataURL(file)}else{savePost(media,cap,kind)}}
+function savePost(media,cap,kind){posts.unshift({media:media,cap:cap,likes:0,comments:[],name:user.name,type:kind,time:Date.now(),city:user.city,country:user.country,talent:user.talent});safeSet('fb_posts',posts);document.getElementById('caption').value='';document.getElementById('photo').value='';selectedFileData='';document.getElementById('previewImg').style.display='none';document.getElementById('previewVideo').style.display='none';render();closeCreate();toast('Posted! Now at TOP of Feed');showPage('home');window.scrollTo({top:0,behavior:'smooth'})}
+function addComment(i,inp){let v=inp.value.trim();if(!v)return;posts[i].comments.push(user.name+': '+v);safeSet('fb_posts',posts);myPts+=3;updateBalanceUI();render()}
+function sharePost(i){myPts+=5;updateBalanceUI();toast('Shared!')}
+function deletePost(i){if(confirm('Delete your post?')){posts.splice(i,1);safeSet('fb_posts',posts);render();toast('Post deleted')}}
+function render(){let defaults=[{media:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800',cap:'Harare vibes • Amapiano • FameBook @leon',likes:24,comments:[],name:'@leon',type:'video-long',ver:true,talent:'Singer',isDefault:true},{media:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800',cap:'New dance • Afrobeats • FameBook @queen',likes:58,comments:[],name:'@queen',type:'video-short',ver:true,talent:'Dancer',isDefault:true},{media:'https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=800',cap:'Maseru Food • FameBook @king',likes:91,comments:[],name:'@king',type:'photo',ver:false,talent:'Cook',isDefault:true}];let all=[...posts,...defaults];let empty=document.getElementById('emptyFeed');if(empty)empty.style.display=all.length==0?'block':'none';document.getElementById('feed').innerHTML=all.map((p,idx)=>{let isMine=user&&p.name==user.name&&!p.isDefault;let mediaHtml='';if(p.type&&p.type.indexOf('video')>=0){mediaHtml=`<video src="${p.media}" controls></video>`}else if(p.type=='text'){mediaHtml=`<div style="padding:22px;background:#FFC107;color:#000;font-size:17px;font-weight:800;text-align:center;line-height:1.4">${p.cap}</div>`}else{mediaHtml=`<img src="${p.media}">`}let isF=following.indexOf(p.name)>=0;return `<div class="post"><div class="post-head"><div class="avatar">${p.name[0]?p.name[0].toUpperCase():'F'}</div><div><b>${p.name} ${p.ver?'<span style="color:#1DA1F2">✓</span>':''}</b><small>${p.talent||'Creator'} • Just now ${p.city?'• '+p.city:''}</small></div>${isMine?`<button class="follow-btn" onclick="deletePost(${idx})">Delete</button>`:`<button class="follow-btn ${isF?'on':''}" onclick="toggleFollow('${p.name}',this)">${isF?'Following':'Follow'}</button>`}</div><div style="position:relative">${mediaHtml}<div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#FFC107;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800">FameBook ${p.name}</div></div><div class="post-stats">${p.likes} likes • ${p.comments.length} comments</div><p>${p.cap}</p><div class="post-actions"><button onclick="like(this)">Like <span>${p.likes}</span></button><button>Comment</button><button onclick="sharePost(${idx})">Share</button><button class="gold" onclick="sendGift('Rose')">Gift</button><button onclick="reportPost()">Report</button></div><div class="post-comments">${p.comments.map(c=>`<div>${c}</div>`).join('')}</div>${isMine?`<div class="comment-box"><input placeholder="Write a comment..." id="c${idx}"><button onclick="addComment(${idx},document.getElementById('c${idx}'))">Send</button></div>`:''}</div>`}).join('')}
+try{document.getElementById('postKind').addEventListener('change',function(){document.getElementById('productPrice').style.display=this.value=='market'?'block':'none'})}catch(e){}
+if(user){showLoggedIn()}else{document.getElementById('authWrap').style.display='block';document.getElementById('homePage').style.display='none'}
+render();renderBoard();updateCountsUI();updateBalanceUI();
+</script>
+</body>
+</html>
