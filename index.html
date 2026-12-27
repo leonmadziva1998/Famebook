@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FameBook</title>
+<style>
+body{margin:0;font-family:Arial;background:#0a0f1e;color:white}
+.top{background:#0B2A6B;padding:20px 15px;text-align:center;position:relative;border-bottom:4px solid #FFCC00}
+.orbit-box{width:90px;height:90px;margin:0 auto;position:relative}
+.orbit{width:90px;height:90px;border:2px dashed #FFCC00;border-radius:50%;position:absolute;animation:spin 5s linear infinite}
+.orbit:before{content:"";width:12px;height:12px;background:#00C853;border-radius:50%;position:absolute;top:-7px;left:38px;box-shadow:0 0 10px #00C853}
+.star{font-size:50px;position:absolute;top:15px;left:20px;filter:drop-shadow(0 0 10px #FFCC00)}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.points{position:absolute;right:10px;top:15px;background:#FFCC00;color:black;padding:6px 12px;border-radius:20px;font-weight:bold}
+.postbtn{background:linear-gradient(90deg,#0B2A6B,#00C853,#FFCC00);color:white;border:none;padding:15px;width:90%;margin:15px 5%;border-radius:30px;font-size:18px;font-weight:bold}
+.card{background:white;color:black;margin:15px;border-radius:15px;overflow:hidden}
+.card img{width:100%}
+.card p{padding:10px}
+.actions{display:flex;justify-content:space-around;padding:10px}
+.actions button{border:none;background:#eee;padding:10px 15px;border-radius:20px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="orbit-box"><div class="orbit"></div><div class="star">⭐</div></div>
+<h1 style="margin:5px 0 0">FameBook</h1>
+<p style="color:#FFCC00">African TikTok • Post • Earn • Shine</p>
+<div class="points">🏆 <span id="pts">120</span> pts</div>
+</div>
+<button class="postbtn" onclick="alert('Day 2: We add real posting!')">+ Post Photo / Video</button>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800">
+<p><b>@leon</b> Harare vibes 🔥 #FameBook</p>
+<div class="actions">
+<button onclick="like(this)">❤️ <span>24</span></button>
+<button>💬 Comment</button>
+<button>🎁 Gift</button>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800">
+<p><b>@queen</b> New dance 💃 #ZimTikTok</p>
+<div class="actions">
+<button onclick="like(this)">❤️ <span>58</span></button>
+<button>💬 Comment</button>
+<button>🎁 Gift</button>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=800">
+<p><b>@king</b> Maseru to the world 🌍</p>
+<div class="actions">
+<button onclick="like(this)">❤️ <span>91</span></button>
+<button>💬 Comment</button>
+<button>🎁 Gift</button>
+</div>
+</div>
+<script>
+let pts=120;
+function like(btn){
+let s=btn.querySelector('span');
+s.textContent=parseInt(s.textContent)+1;
+pts+=5;
+document.getElementById('pts').textContent=pts;
+}
+</script>
+</body>
+</html>
